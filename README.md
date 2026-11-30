@@ -1,0 +1,3 @@
+material/
+.DS_Store
+Thumbs.db
