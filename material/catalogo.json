@@ -1,0 +1,14 @@
+[
+  { "id": 1, "nombre": "Cyberpunk 2077: Ultimate Edition", "descripcion": "Edición física para PS5 con expansión Phantom Liberty", "precio": 59.90, "stock": 12, "categoria": "Juegos PS5" },
+  { "id": 2, "nombre": "Elden Ring Shadow of the Erdtree", "descripcion": "RPG de acción en mundo abierto para PS5", "precio": 54.90, "stock": 9, "categoria": "Juegos PS5" },
+  { "id": 3, "nombre": "Red Dead Redemption 2 PS5/PS4", "descripcion": "Aventura western de mundo abierto de Rockstar", "precio": 39.90, "stock": 7, "categoria": "Juegos PS5" },
+  { "id": 4, "nombre": "GTA VI Collector Steelbook", "descripcion": "Reserva edición metálica agotada en tienda", "precio": 89.90, "stock": 0, "categoria": "Juegos PS5" },
+  { "id": 5, "nombre": "Baldur's Gate 3 PC Key", "descripcion": "RPG táctico por turnos en formato digital para PC", "precio": 49.90, "stock": 20, "categoria": "Juegos PC" },
+  { "id": 6, "nombre": "Hades II Early Access PC", "descripcion": "Roguelike de acción y mitología griega para PC", "precio": 24.99, "stock": 18, "categoria": "Juegos PC" },
+  { "id": 7, "nombre": "The Witcher 3: Wild Hunt GOTY PC", "descripcion": "Edición completa con expansiones para PC", "precio": 19.95, "stock": 15, "categoria": "Juegos PC" },
+  { "id": 8, "nombre": "Mando DualSense Blanco", "descripcion": "Control inalámbrico con gatillos adaptativos y háptica", "precio": 69.90, "stock": 10, "categoria": "Mandos y Controles" },
+  { "id": 9, "nombre": "Mando Inalámbrico Xbox Series", "descripcion": "Compatible con PC y consola con agarre texturizado", "precio": 59.90, "stock": 8, "categoria": "Mandos y Controles" },
+  { "id": 10, "nombre": "Arcade Stick Fightpad", "descripcion": "Control con palanca y botones de respuesta rápida", "precio": 79.90, "stock": 5, "categoria": "Mandos y Controles" },
+  { "id": 11, "nombre": "Llavero Espada Maestra", "descripcion": "Réplica metálica de coleccionista de 12 cm", "precio": 14.90, "stock": 25, "categoria": "Ediciones y Merch" },
+  { "id": 12, "nombre": "Artbook Ilustrado Gaming", "descripcion": "Libro de arte a color de 180 páginas en tapa dura", "precio": 29.50, "stock": 11, "categoria": "Ediciones y Merch" }
+]
