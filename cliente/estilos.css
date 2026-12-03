@@ -1,17 +1,425 @@
-.producto-card {
-  height: 100%;
+/* Variables de color y superficie */
+:root {
+  --cex-red: #e10600;
+  --cex-red-dark: #b80500;
+  --bg-page: #f5f6f8;
+  --bg-card: #ffffff;
+  --border-card: #e5e7eb;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+}
+
+.fw-extrabold {
+  font-weight: 800;
+}
+
+.text-cex-red {
+  color: var(--cex-red) !important;
+}
+
+/* Barra superior */
+.top-promo-bar {
+  background: linear-gradient(90deg, #111827 0%, #1f2937 50%, #064e3b 100%);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.4rem 0;
+}
+
+/* Cabecera principal */
+.cex-header {
+  background-color: var(--cex-red);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  z-index: 1030;
+}
+
+.cex-logo-badge {
+  background-color: #ffffff;
+  color: var(--cex-red);
+  border: 3px solid #111827;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border-radius: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.5px;
+  transform: rotate(-6deg);
 }
 
-.precio-texto {
+/* Buscador */
+.cex-search-wrapper {
+  max-width: 640px;
+}
+
+.cex-search-group {
+  background-color: #ffffff;
+  border-radius: 999px;
+  padding: 2px 6px 2px 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.cex-search-input {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  font-size: 0.92rem;
+  color: var(--text-main);
+}
+
+.cex-search-btn {
+  border: none;
+  background: transparent;
+  color: #111827;
+  font-size: 1.05rem;
+  border-radius: 50%;
+}
+
+/* Selector de cliente y pill de carrito */
+.cex-client-select {
+  background-color: rgba(255, 255, 255, 0.95);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.78rem;
   font-weight: 700;
-  font-size: 1rem;
-  color: #198754;
+  color: #111827;
+  padding: 0.2rem 1.75rem 0.2rem 0.75rem;
+  max-width: 155px;
+  cursor: pointer;
 }
 
-.aviso-stock {
+.cex-cart-pill {
+  position: absolute;
+  top: -4px;
+  right: -10px;
+  background-color: #111827;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  min-width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+.cex-sell-btn {
+  background-color: #ffffff;
+  color: #111827;
+  font-weight: 700;
   font-size: 0.85rem;
+  border-radius: 999px;
+  padding: 0.5rem 1.15rem;
+  border: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cex-sell-btn:hover,
+.cex-sell-btn.active {
+  background-color: #111827;
+  color: #ffffff;
+}
+
+/* Menú de categorías */
+.cex-cat-link {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 700;
+  font-size: 0.86rem;
+  padding: 0.35rem 0.65rem;
+  border-bottom: 3px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.cex-cat-link:hover {
+  color: #ffffff;
+}
+
+.cex-cat-link.active {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+/* Banner con borde normal */
+.cex-banner-frame {
+  border-radius: 18px;
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.cex-hero-banner {
+  min-height: 210px;
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-purple {
+  background: linear-gradient(115deg, #2b1055 0%, #6a11cb 55%, #2575fc 100%);
+}
+
+.banner-blue {
+  background: linear-gradient(115deg, #0f172a 0%, #1d4ed8 60%, #06b6d4 100%);
+}
+
+.banner-big-icon {
+  font-size: 7.5rem;
+  color: rgba(255, 255, 255, 0.22);
+  transform: rotate(-12deg);
+}
+
+.cex-carousel-arrow {
+  width: 38px;
+  height: 38px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.95;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.cex-carousel-arrow.prev {
+  left: 14px;
+}
+
+.cex-carousel-arrow.next {
+  right: 14px;
+}
+
+/* Cabeceras de sección */
+.cex-zone-header {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-left-width: 5px;
+}
+
+.cex-zone-header.zone-juegos {
+  border-left-color: #dc2626;
+}
+
+.cex-zone-header.zone-gaming {
+  border-left-color: #2563eb;
+}
+
+.cex-zone-header.zone-pedidos {
+  border-left-color: #eab308;
+}
+
+.section-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #111827;
+}
+
+/* Fila horizontal de recomendados */
+.cex-rec-row {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+  scroll-behavior: smooth;
+}
+
+.cex-rec-row::-webkit-scrollbar {
+  height: 6px;
+}
+
+.cex-rec-row::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.cex-rec-item {
+  min-width: 225px;
+  max-width: 225px;
+  flex: 0 0 auto;
+}
+
+.cex-scroll-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+}
+
+/* Tarjetas de producto */
+.cex-product-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.cex-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(17, 24, 39, 0.1);
+}
+
+.cex-product-card.agotado {
+  opacity: 0.72;
+}
+
+.cex-img-area {
+  position: relative;
+  height: 175px;
+  background-color: #0f172a;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.cex-img-area img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.cex-cat-chip {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #4b5563;
+  background-color: #f3f4f6;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+
+/* Valoraciones */
+.cex-rating-line {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #b45309;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.cex-rating-empty {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.cex-price {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #111827;
+}
+
+.btn-cex-add {
+  background-color: var(--cex-red);
+  border: none;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  transition: background-color 0.15s ease;
+}
+
+.btn-cex-add:hover:not(:disabled) {
+  background-color: var(--cex-red-dark);
+  color: #ffffff;
+}
+
+.btn-cex-add:disabled {
+  background-color: #d1d5db;
+  color: #6b7280;
+}
+
+/* Pedidos y valoración con estrellas */
+.cex-order-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.cex-star-btn {
+  border: none;
+  background: transparent;
+  padding: 0 2px;
+  font-size: 1.05rem;
+  line-height: 1;
+  color: #d1d5db;
+  cursor: pointer;
+  transition: transform 0.12s ease, color 0.12s ease;
+}
+
+.cex-star-btn:hover,
+.cex-star-btn.active {
+  color: #eab308;
+  transform: scale(1.12);
+}
+
+/* Carrito lateral */
+.cex-cart-card {
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.cex-cart-item {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+}
+
+.btn-qty {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  color: #111827;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-qty:hover {
+  border-color: var(--cex-red);
+  color: var(--cex-red);
+}
+
+.btn-cex-comprar {
+  background-color: #16a34a;
+  border: none;
+  color: #ffffff;
+  transition: background-color 0.15s ease;
+}
+
+.btn-cex-comprar:hover:not(:disabled) {
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.btn-cex-comprar:disabled {
+  background-color: #cbd5e1;
+  color: #64748b;
 }
