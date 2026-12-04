@@ -1,6 +1,67 @@
-// Envía peticiones a la API REST de Supabase y controla fallos de red o códigos HTTP
+// Credenciales y endpoint REST de Supabase
+const SUPABASE_URL = 'https://jsodmppdancsigilmulr.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_5oEWj1ZuhLPDskS90W5TGQ_HqwQ9AtB';
+const REST_URL = `${SUPABASE_URL.replace(/\/$/, '')}/rest/v1`;
+
+// Reglas de imágenes según palabras clave del producto
+const IMAGENES_POR_NOMBRE = [
+  { match: ['red dead', 'rdr2', 'rdr'], url: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg' },
+  { match: ['baldur', 'gate 3'], url: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg' },
+  { match: ['hades ii', 'hades 2', 'hades'], url: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1145350/header.jpg' },
+  { match: ['witcher 3', 'witcher'], url: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg' },
+  { match: ['cyber odyssey', 'cyberpunk', 'cyber'], url: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg' },
+  { match: ['elden ring', 'elden'], url: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg' },
+  { match: ['gta', 'grand theft auto'], url: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg' },
+  { match: ['zelda'], url: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80' },
+  { match: ['llavero', 'espada', 'keychain'], url: 'https://images.unsplash.com/photo-1622473590773-f588134b6917?auto=format&fit=crop&w=800&q=80' },
+  { match: ['artbook', 'libro', 'arte', 'guía', 'guia', 'comic', 'cómic', 'manga'], url: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80' },
+  { match: ['mando', 'xbox', 'controller', 'gamepad', 'dualshock', 'dualsense', 'joy-con'], url: 'https://images.unsplash.com/photo-1592840496694-26d035ef52b3?auto=format&fit=crop&w=800&q=80' },
+  { match: ['raton', 'ratón', 'mouse'], url: 'https://images.unsplash.com/photo-1527814050087-379315479db?auto=format&fit=crop&w=800&q=80' },
+  { match: ['teclado', 'keyboard', 'mecánico', 'mecanico'], url: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80' },
+  { match: ['monitor', 'pantalla', 'hz'], url: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80' },
+  { match: ['auricular', 'casco', 'cascos', 'headset', 'diadema'], url: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80' },
+  { match: ['micrófono', 'microfono', 'mic'], url: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80' },
+  { match: ['altavoz', 'altavoces', 'speaker'], url: 'https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=800&q=80' },
+  { match: ['alfombrilla', 'pad'], url: 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=800&q=80' },
+  { match: ['webcam', 'camara', 'cámara'], url: 'https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=800&q=80' },
+  { match: ['ssd', 'nvme', 'disco', 'usb', 'almacenamiento'], url: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80' },
+  { match: ['soporte', 'portátil', 'portatil'], url: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80' },
+  { match: ['juego', 'videojuego', 'ps5', 'switch', 'mario'], url: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80' }
+];
+
+// Imágenes por defecto según categoría
+const IMAGENES_POR_CATEGORIA = {
+  perif: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80',
+  almacen: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80',
+  audio: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80',
+  acces: 'https://images.unsplash.com/photo-1592840496694-26d035ef52b3?auto=format&fit=crop&w=800&q=80',
+  merch: 'https://images.unsplash.com/photo-1622473590773-f588134b6917?auto=format&fit=crop&w=800&q=80',
+  juego: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80'
+};
+
+// Estado global de la aplicación
+const state = {
+  categorias: [],
+  productos: [],
+  clientes: [],
+  valoraciones: [],
+  pedidosCliente: [],
+  productosCompradosIds: new Set(),
+  vistaActiva: 'tienda', // 'tienda' o 'pedidos'
+  zonaFiltro: 'todos', // 'todos', 'videojuegos' o 'gaming'
+  categoriaSeleccionada: 'todos',
+  textoBusqueda: '',
+  soloConStock: false,
+  clienteActualId: null,
+  carritoActualId: null,
+  itemsCarrito: [],
+  descuentoPorcentaje: 0,
+  cuponAplicado: '',
+  datosEnvioPorPedido: JSON.parse(localStorage.getItem('mitienda_envios') || '{}')
+};
+
+// Petición genérica a la API REST de Supabase con control de red y errores HTTP
 async function supabaseFetch(endpoint, options = {}) {
-  // Cabeceras obligatorias que exige la API REST de Supabase
   const headers = {
     apikey: SUPABASE_KEY,
     Authorization: `Bearer ${SUPABASE_KEY}`,
@@ -10,17 +71,14 @@ async function supabaseFetch(endpoint, options = {}) {
 
   let response;
   try {
-    // Intenta hacer la petición HTTP
     response = await fetch(`${REST_URL}${endpoint}`, {
       ...options,
       headers
     });
   } catch (networkError) {
-    // Si fetch falla por red o URL incorrecta, devolvemos un error controlado
     throw { status: 0, message: 'No hay conexión' };
   }
 
-  // Comprueba si el servidor devolvió un error HTTP (por ejemplo 401, 404, 500)
   if (!response.ok) {
     if (response.status === 401) {
       throw { status: 401, message: 'No se ha podido conectar con la tienda (401).' };
@@ -28,17 +86,16 @@ async function supabaseFetch(endpoint, options = {}) {
     throw { status: response.status, message: `Error HTTP (${response.status})` };
   }
 
-  // En respuestas 204 (No Content) no hay cuerpo JSON que parsear
   if (response.status === 204) return null;
   const text = await response.text();
   return text ? JSON.parse(text) : null;
 }
 
-// Muestra un mensaje de alerta en la zona superior sin lanzar errores no capturados
+// Muestra un aviso controlado en pantalla sin lanzar excepciones
 function mostrarAlerta(mensaje, tipo = 'error', autoOcultarMs = 0) {
   const zona = document.getElementById('zona-alertas');
+  if (!zona) return;
 
-  // Selecciona el estilo y el icono según el tipo de aviso ('ok', 'warn' o 'error')
   const claseBootstrap =
     tipo === 'ok'
       ? 'alert-success'
@@ -53,7 +110,6 @@ function mostrarAlerta(mensaje, tipo = 'error', autoOcultarMs = 0) {
       ? 'bi-exclamation-triangle-fill'
       : 'bi-x-octagon-fill';
 
-  // Crea el elemento de alerta y permite cerrarlo manualmente
   const div = document.createElement('div');
   div.className = `alert ${claseBootstrap} d-flex align-items-center justify-content-between py-2 px-3 mb-2 shadow-sm rounded-3`;
   div.innerHTML = `
@@ -64,7 +120,6 @@ function mostrarAlerta(mensaje, tipo = 'error', autoOcultarMs = 0) {
   div.querySelector('button').addEventListener('click', () => div.remove());
   zona.appendChild(div);
 
-  // Si se indica un tiempo, oculta la alerta automáticamente tras ese plazo
   if (autoOcultarMs > 0) {
     setTimeout(() => {
       if (div.parentNode) div.remove();
@@ -72,12 +127,13 @@ function mostrarAlerta(mensaje, tipo = 'error', autoOcultarMs = 0) {
   }
 }
 
-// Borra todas las alertas que haya en pantalla
+// Limpia las alertas visibles
 function limpiarAlertas() {
-  document.getElementById('zona-alertas').innerHTML = '';
+  const zona = document.getElementById('zona-alertas');
+  if (zona) zona.innerHTML = '';
 }
 
-// Formatea un importe numérico al formato de moneda en euros (ej: 54,70 €)
+// Formatea un importe numérico a euros en formato español
 function formatearPrecio(valor) {
   return Number(valor || 0).toLocaleString('es-ES', {
     minimumFractionDigits: 2,
@@ -85,7 +141,7 @@ function formatearPrecio(valor) {
   }) + ' €';
 }
 
-// Convierte una fecha ISO o Date en fecha y hora legibles en formato español
+// Formatea fecha y hora de compra en formato español
 function formatearFechaHora(isoOrDate) {
   if (!isoOrDate) return 'Fecha no registrada';
   const fecha = new Date(isoOrDate);
@@ -99,12 +155,11 @@ function formatearFechaHora(isoOrDate) {
   });
 }
 
-// Decide si un producto va en la sección de Videojuegos o en Cosas Gaming
+// Clasifica un producto en Videojuegos o Cosas Gaming
 function esVideojuego(prod, nombreCat = '') {
   const cat = nombreCat.toLowerCase();
   const nombre = (prod.nombre || '').toLowerCase();
 
-  // Descarta categorías que son hardware, periféricos, audio, accesorios o merchandising
   if (
     cat.includes('merch') ||
     cat.includes('ediciones') ||
@@ -118,7 +173,6 @@ function esVideojuego(prod, nombreCat = '') {
     return false;
   }
 
-  // Descarta artículos concretos que no son juegos aunque coincidan con alguna palabra
   if (
     nombre.includes('llavero') ||
     nombre.includes('artbook') ||
@@ -128,7 +182,6 @@ function esVideojuego(prod, nombreCat = '') {
     return false;
   }
 
-  // Comprueba si el nombre o la categoría corresponden a un videojuego
   const texto = `${nombre} ${cat}`.toLowerCase();
   const palabrasJuego = [
     'juego', 'videojuego', 'juegos pc', 'videojuegos',
@@ -137,19 +190,215 @@ function esVideojuego(prod, nombreCat = '') {
   return palabrasJuego.some((p) => texto.includes(p));
 }
 
-// Actualiza la etiqueta con el nombre del cliente activo dentro del panel de la cesta
+// Alterna entre la vista de tienda ('tienda') y la pestaña 'Mis pedidos' ('pedidos')
+function cambiarVista(vista) {
+  state.vistaActiva = vista;
+
+  const secHero = document.getElementById('heroCarousel');
+  const secRec = document.getElementById('seccion-recomendados');
+  const bloqueJuegos = document.getElementById('bloque-videojuegos');
+  const bloqueGaming = document.getElementById('bloque-gaming');
+  const secPedidos = document.getElementById('seccion-mis-pedidos');
+
+  if (vista === 'pedidos') {
+    if (secHero) secHero.style.display = 'none';
+    if (secRec) secRec.style.display = 'none';
+    if (bloqueJuegos) bloqueJuegos.style.display = 'none';
+    if (bloqueGaming) bloqueGaming.style.display = 'none';
+    if (secPedidos) secPedidos.style.display = 'block';
+    renderizarCategorias();
+    renderizarPedidosCliente();
+  } else {
+    if (secHero) secHero.style.display = 'block';
+    if (secPedidos) secPedidos.style.display = 'none';
+    renderizarCategorias();
+    renderizarCatalogo();
+  }
+}
+
+// Inicialización de eventos del DOM
+document.addEventListener('DOMContentLoaded', async () => {
+  limpiarAlertas();
+
+  await Promise.allSettled([cargarCatalogo(), cargarClientes()]);
+
+  // Cambio de cliente activo
+  document.getElementById('select-cliente')?.addEventListener('change', async (e) => {
+    const id = Number(e.target.value);
+    if (id) {
+      state.clienteActualId = id;
+      actualizarNombreClienteEnCesta();
+      await Promise.allSettled([cargarCarritoCliente(id), cargarPedidosCliente(id)]);
+    }
+  });
+
+  // Acceso desde el enlace superior "Mis pedidos"
+  document.querySelectorAll('a[href="#seccion-mis-pedidos"], #btn-header-pedidos').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      cambiarVista('pedidos');
+    });
+  });
+
+  // Botón volver a la tienda dentro de Mis pedidos
+  document.getElementById('btn-volver-tienda')?.addEventListener('click', () => {
+    cambiarVista('tienda');
+  });
+
+  // Buscador de productos en tiempo real
+  const inputBuscador = document.getElementById('input-buscador');
+  inputBuscador?.addEventListener('input', (e) => {
+    state.textoBusqueda = e.target.value.trim().toLowerCase();
+    if (state.vistaActiva !== 'tienda') {
+      cambiarVista('tienda');
+    } else {
+      renderizarCatalogo();
+    }
+  });
+
+  // Botón limpiar búsqueda
+  document.getElementById('btn-limpiar-busqueda')?.addEventListener('click', () => {
+    if (inputBuscador && inputBuscador.value) {
+      inputBuscador.value = '';
+      state.textoBusqueda = '';
+      if (state.vistaActiva !== 'tienda') {
+        cambiarVista('tienda');
+      } else {
+        renderizarCatalogo();
+      }
+    }
+    inputBuscador?.focus();
+  });
+
+  // Filtro "Con stock"
+  const btnStock = document.getElementById('btn-solo-stock');
+  btnStock?.addEventListener('click', () => {
+    state.soloConStock = !state.soloConStock;
+    btnStock.classList.toggle('active', state.soloConStock);
+    if (state.vistaActiva !== 'tienda') {
+      cambiarVista('tienda');
+    } else {
+      renderizarCatalogo();
+    }
+  });
+
+  // Filtro rápido solo Videojuegos
+  document.getElementById('btn-filtro-solo-juegos')?.addEventListener('click', () => {
+    state.zonaFiltro = 'videojuegos';
+    state.categoriaSeleccionada = 'todos';
+    cambiarVista('tienda');
+    document.getElementById('bloque-videojuegos')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Filtro rápido solo Cosas Gaming
+  document.getElementById('btn-filtro-solo-gaming')?.addEventListener('click', () => {
+    state.zonaFiltro = 'gaming';
+    state.categoriaSeleccionada = 'todos';
+    cambiarVista('tienda');
+    document.getElementById('bloque-gaming')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Volver al estado inicial completo al pulsar el logo
+  document.getElementById('btn-logo-inicio')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    state.zonaFiltro = 'todos';
+    state.categoriaSeleccionada = 'todos';
+    state.textoBusqueda = '';
+    state.soloConStock = false;
+    if (inputBuscador) inputBuscador.value = '';
+    btnStock?.classList.remove('active');
+    cambiarVista('tienda');
+  });
+
+  // Flechas horizontales de Recomendado para ti
+  const recRow = document.getElementById('contenedor-recomendados');
+  document.getElementById('rec-prev')?.addEventListener('click', () => {
+    recRow?.scrollBy({ left: -480, behavior: 'smooth' });
+  });
+  document.getElementById('rec-next')?.addEventListener('click', () => {
+    recRow?.scrollBy({ left: 480, behavior: 'smooth' });
+  });
+
+  // Aplicar cupón de descuento en el carrito
+  document.getElementById('btn-aplicar-cupon')?.addEventListener('click', () => {
+    const input = document.getElementById('input-cupon');
+    const info = document.getElementById('info-cupon');
+    const codigo = (input?.value || '').trim().toUpperCase();
+
+    if (codigo === 'GAMER10') {
+      state.descuentoPorcentaje = 10;
+      state.cuponAplicado = 'GAMER10';
+      if (info) {
+        info.style.display = 'block';
+        info.textContent = 'Cupón GAMER10 aplicado: 10 % de descuento.';
+      }
+      renderizarCarrito();
+    } else if (codigo === 'BIENVENIDO5') {
+      state.descuentoPorcentaje = 5;
+      state.cuponAplicado = 'BIENVENIDO5';
+      if (info) {
+        info.style.display = 'block';
+        info.textContent = 'Cupón BIENVENIDO5 aplicado: 5 % de descuento.';
+      }
+      renderizarCarrito();
+    } else {
+      state.descuentoPorcentaje = 0;
+      state.cuponAplicado = '';
+      if (info) info.style.display = 'none';
+      mostrarAlerta('Cupón no válido. Prueba con GAMER10 o BIENVENIDO5.', 'warn', 3000);
+      renderizarCarrito();
+    }
+  });
+
+  // Abrir modal de dirección, teléfono y DNI al pulsar Comprar
+  document.getElementById('btn-comprar')?.addEventListener('click', () => {
+    if (!state.carritoActualId || state.itemsCarrito.length === 0) return;
+
+    const totalEl = document.getElementById('total-carrito');
+    const modalTotal = document.getElementById('modal-total-pagar');
+    if (totalEl && modalTotal) modalTotal.textContent = totalEl.textContent;
+
+    const modalEl = document.getElementById('modalCheckout');
+    if (modalEl && window.bootstrap) {
+      bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    } else {
+      finalizarCompra();
+    }
+  });
+
+  // Confirmar compra tras rellenar el formulario de envío y facturación
+  document.getElementById('form-checkout')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const direccion = document.getElementById('checkout-direccion').value.trim();
+    const telefono = document.getElementById('checkout-telefono').value.trim();
+    const dni = document.getElementById('checkout-dni').value.trim().toUpperCase();
+
+    const modalEl = document.getElementById('modalCheckout');
+    if (modalEl && window.bootstrap) {
+      bootstrap.Modal.getInstance(modalEl)?.hide();
+    }
+
+    await finalizarCompra({ direccion, telefono, dni });
+    e.target.reset();
+  });
+});
+
+// Actualiza el nombre del cliente activo en la cesta
 function actualizarNombreClienteEnCesta() {
   const badge = document.getElementById('badge-cliente-cesta');
+  if (!badge) return;
   const cliente = state.clientes.find((c) => c.id === state.clienteActualId);
   badge.textContent = cliente ? cliente.nombre : 'Sin cliente';
 }
 
-// Carga los clientes desde Supabase, rellena el selector y carga el carrito y pedidos del primero
+// Carga los clientes desde Supabase y selecciona el primero por defecto
 async function cargarClientes() {
   const select = document.getElementById('select-cliente');
   try {
     const clientes = await supabaseFetch('/clientes?select=*&order=id.asc');
     state.clientes = Array.isArray(clientes) ? clientes : [];
+
+    if (!select) return;
 
     if (state.clientes.length === 0) {
       select.innerHTML = '<option value="">Sin clientes</option>';
@@ -161,7 +410,6 @@ async function cargarClientes() {
       .map((c) => `<option value="${c.id}">${c.nombre}</option>`)
       .join('');
 
-    // Selecciona el primer cliente por defecto
     state.clienteActualId = state.clientes[0].id;
     select.value = String(state.clienteActualId);
     actualizarNombreClienteEnCesta();
@@ -171,7 +419,7 @@ async function cargarClientes() {
       cargarPedidosCliente(state.clienteActualId)
     ]);
   } catch (err) {
-    select.innerHTML = '<option value="">No disponible</option>';
+    if (select) select.innerHTML = '<option value="">Sin conexión</option>';
     renderizarPedidosCliente();
     if (err.status === 0 || err.status === 401) {
       mostrarAlerta(err.message, 'error');
@@ -181,26 +429,22 @@ async function cargarClientes() {
   }
 }
 
-// Descarga todas las valoraciones desde la tabla valoraciones de Supabase
+// Carga todas las valoraciones desde Supabase
 async function cargarValoraciones() {
   try {
     const vals = await supabaseFetch('/valoraciones?select=*');
     state.valoraciones = Array.isArray(vals) ? vals : [];
   } catch (err) {
     state.valoraciones = [];
-    if (err.status === 0 || err.status === 401) {
-      mostrarAlerta(err.message, 'error');
-    } else {
-      mostrarAlerta(`No se han podido cargar las valoraciones (${err.status || 'red'}).`, 'error');
-    }
   }
 }
 
-// Carga categorías, productos y valoraciones en paralelo y refresca la vista del catálogo y pedidos
+// Carga categorías, productos y valoraciones y refresca el catálogo
 async function cargarCatalogo() {
   const contJuegos = document.getElementById('contenedor-videojuegos');
   const contGaming = document.getElementById('contenedor-gaming');
   const contRec = document.getElementById('contenedor-recomendados');
+
   try {
     const [categorias, productos] = await Promise.all([
       supabaseFetch('/categorias?select=*&order=id.asc'),
@@ -213,7 +457,6 @@ async function cargarCatalogo() {
     await cargarValoraciones();
 
     renderizarCategorias();
-    renderizarRecomendados();
     renderizarCatalogo();
 
     if (state.clienteActualId) {
@@ -222,9 +465,9 @@ async function cargarCatalogo() {
       renderizarPedidosCliente();
     }
   } catch (err) {
-    contJuegos.innerHTML = '';
-    contGaming.innerHTML = '';
-    contRec.innerHTML = '';
+    if (contJuegos) contJuegos.innerHTML = '';
+    if (contGaming) contGaming.innerHTML = '';
+    if (contRec) contRec.innerHTML = '';
     if (err.status === 0 || err.status === 401) {
       mostrarAlerta(err.message, 'error');
     } else {
@@ -233,7 +476,7 @@ async function cargarCatalogo() {
   }
 }
 
-// Calcula la media (con un decimal y coma) y el total de votos de un producto
+// Calcula la media y número de valoraciones de un producto
 function obtenerResumenValoracion(productoId) {
   const deProducto = state.valoraciones.filter((v) => Number(v.producto_id) === Number(productoId));
   if (deProducto.length === 0) {
@@ -244,7 +487,7 @@ function obtenerResumenValoracion(productoId) {
   return { count: deProducto.length, mediaTexto: media };
 }
 
-// Busca la puntuación que ya dio un cliente concreto a un producto (o devuelve 0 si no existe)
+// Obtiene la valoración previa del cliente para un producto (0 si no existe)
 function obtenerValoracionClienteProducto(clienteId, productoId) {
   const encontrada = state.valoraciones.find(
     (v) => Number(v.cliente_id) === Number(clienteId) && Number(v.producto_id) === Number(productoId)
@@ -252,14 +495,13 @@ function obtenerValoracionClienteProducto(clienteId, productoId) {
   return encontrada ? Number(encontrada.puntuacion) : 0;
 }
 
-// Guarda una nueva valoración (POST) o actualiza la existente (PATCH) para un producto comprado
+// Crea o actualiza una valoración de 1 a 5 estrellas para un producto comprado
 async function valorarProducto(productoId, puntuacion) {
   if (!state.clienteActualId) {
     mostrarAlerta('Selecciona un cliente para valorar productos.', 'warn', 3500);
     return;
   }
 
-  // Solo se permite puntuar productos que aparezcan en compras anteriores del cliente
   if (!state.productosCompradosIds.has(Number(productoId))) {
     mostrarAlerta('Solo puedes valorar productos que ya hayas comprado.', 'warn', 3500);
     return;
@@ -288,10 +530,10 @@ async function valorarProducto(productoId, puntuacion) {
       });
     }
 
-    // Recarga valoraciones y vuelve a pintar catálogo y pedidos para ver la media actualizada
     await cargarValoraciones();
-    renderizarRecomendados();
-    renderizarCatalogo();
+    if (state.vistaActiva === 'tienda') {
+      renderizarCatalogo();
+    }
     renderizarPedidosCliente();
     mostrarAlerta(`Valoración guardada: ${puntuacion} estrella${puntuacion === 1 ? '' : 's'}.`, 'ok', 2500);
   } catch (err) {
@@ -303,7 +545,7 @@ async function valorarProducto(productoId, puntuacion) {
   }
 }
 
-// Obtiene la URL de imagen del producto buscando en campos propios, reglas de nombre o categoría
+// Resuelve la URL de imagen del producto
 function obtenerImagenProducto(prod, nombreCat = '') {
   if (prod.imagen_url) return prod.imagen_url;
   if (prod.imagen) return prod.imagen;
@@ -320,11 +562,10 @@ function obtenerImagenProducto(prod, nombreCat = '') {
     if (catLower.includes(clave)) return url;
   }
 
-  // Imagen por defecto si no hay coincidencia
   return 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80';
 }
 
-// Devuelve el HTML con la valoración media del producto o el texto "Sin valoraciones"
+// Genera el bloque de valoración media para las tarjetas del catálogo
 function renderHtmlValoracionCatalogo(productoId) {
   const { count, mediaTexto } = obtenerResumenValoracion(productoId);
   if (count === 0) {
@@ -333,7 +574,7 @@ function renderHtmlValoracionCatalogo(productoId) {
   return `<span class="cex-rating-line"><i class="bi bi-star-fill"></i> ${mediaTexto} (${count})</span>`;
 }
 
-// Construye el HTML de la tarjeta de un producto para el catálogo o recomendados
+// Construye la tarjeta HTML de un producto
 function crearHtmlTarjetaProducto(prod, esRecomendado = false) {
   const cat = state.categorias.find((c) => c.id === prod.categoria_id);
   const nombreCat = cat ? cat.nombre : 'Gaming';
@@ -383,7 +624,7 @@ function crearHtmlTarjetaProducto(prod, esRecomendado = false) {
   `;
 }
 
-// Añade el evento de clic al botón "Añadir" y el fallback si falla la carga de la imagen
+// Enlaza eventos de imagen de respaldo y botón "Añadir"
 function enlazarEventosTarjetas(contenedor) {
   contenedor.querySelectorAll('.producto-img').forEach((img) => {
     img.addEventListener(
@@ -402,10 +643,17 @@ function enlazarEventosTarjetas(contenedor) {
   });
 }
 
-// Pinta los botones de categorías en el menú superior y gestiona el filtrado por categoría
+// Pinta las pestañas del menú superior (Inicio, categorías y Mis pedidos)
 function renderizarCategorias() {
   const cont = document.getElementById('contenedor-categorias');
-  const inicioActivo = state.categoriaSeleccionada === 'todos' && state.zonaFiltro === 'todos' ? 'active' : '';
+  if (!cont) return;
+
+  const inicioActivo =
+    state.vistaActiva === 'tienda' &&
+    state.categoriaSeleccionada === 'todos' &&
+    state.zonaFiltro === 'todos'
+      ? 'active'
+      : '';
 
   let html = `
     <button type="button" class="cex-cat-link ${inicioActivo}" data-cat="todos">
@@ -414,10 +662,14 @@ function renderizarCategorias() {
   `;
 
   for (const cat of state.categorias) {
-    // Se omite Videojuegos aquí porque tiene su propio acceso directo en el banner y sección propia
     if (cat.nombre.toLowerCase().includes('videojuego')) continue;
 
-    const activa = String(state.categoriaSeleccionada) === String(cat.id) ? 'active' : '';
+    const activa =
+      state.vistaActiva === 'tienda' &&
+      String(state.categoriaSeleccionada) === String(cat.id)
+        ? 'active'
+        : '';
+
     html += `
       <button type="button" class="cex-cat-link ${activa}" data-cat="${cat.id}">
         ${cat.nombre}
@@ -425,24 +677,36 @@ function renderizarCategorias() {
     `;
   }
 
+  const pedidosActivo = state.vistaActiva === 'pedidos' ? 'active' : '';
+  html += `
+    <button type="button" class="cex-cat-link ${pedidosActivo}" data-vista="pedidos">
+      <i class="bi bi-receipt-cutoff me-1"></i>Mis pedidos
+    </button>
+  `;
+
   cont.innerHTML = html;
 
-  cont.querySelectorAll('button').forEach((btn) => {
+  cont.querySelectorAll('button[data-cat]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.categoriaSeleccionada = btn.dataset.cat;
       state.zonaFiltro = 'todos';
-      renderizarCategorias();
-      renderizarCatalogo();
+      cambiarVista('tienda');
     });
+  });
+
+  cont.querySelector('button[data-vista="pedidos"]')?.addEventListener('click', () => {
+    cambiarVista('pedidos');
   });
 }
 
-// Renderiza la fila horizontal de recomendados, o la oculta si hay algún filtro activo
+// Renderiza la fila horizontal de recomendados cuando no hay filtros activos
 function renderizarRecomendados() {
   const contRec = document.getElementById('contenedor-recomendados');
   const secRec = document.getElementById('seccion-recomendados');
+  if (!contRec || !secRec) return;
 
   const hayFiltroActivo =
+    state.vistaActiva !== 'tienda' ||
     state.zonaFiltro !== 'todos' ||
     state.categoriaSeleccionada !== 'todos' ||
     state.textoBusqueda !== '' ||
@@ -465,7 +729,7 @@ function renderizarRecomendados() {
   enlazarEventosTarjetas(contRec);
 }
 
-// Filtra los productos según categoría, texto del buscador y filtro de stock
+// Filtra productos según categoría, texto buscado y disponibilidad de stock
 function filtrarProductosBase() {
   let filtrados = [...state.productos];
 
@@ -490,8 +754,10 @@ function filtrarProductosBase() {
   return filtrados;
 }
 
-// Separa los productos filtrados en Videojuegos y Cosas Gaming y pinta cada bloque
+// Renderiza las secciones de Videojuegos y Cosas Gaming
 function renderizarCatalogo() {
+  if (state.vistaActiva !== 'tienda') return;
+
   const contJuegos = document.getElementById('contenedor-videojuegos');
   const contGaming = document.getElementById('contenedor-gaming');
   const bloqueJuegos = document.getElementById('bloque-videojuegos');
@@ -511,70 +777,77 @@ function renderizarCatalogo() {
     return !esVideojuego(p, cat ? cat.nombre : '');
   });
 
-  document.getElementById('badge-total-juegos').textContent = `${juegos.length} juego${juegos.length === 1 ? '' : 's'}`;
-  document.getElementById('badge-total-gaming').textContent = `${cosasGaming.length} artículo${cosasGaming.length === 1 ? '' : 's'}`;
+  const badgeJuegos = document.getElementById('badge-total-juegos');
+  const badgeGaming = document.getElementById('badge-total-gaming');
+  if (badgeJuegos) badgeJuegos.textContent = `${juegos.length} juego${juegos.length === 1 ? '' : 's'}`;
+  if (badgeGaming) badgeGaming.textContent = `${cosasGaming.length} artículo${cosasGaming.length === 1 ? '' : 's'}`;
 
   if (state.productos.length === 0) {
-    bloqueJuegos.style.display = 'block';
-    bloqueGaming.style.display = 'none';
-    contJuegos.innerHTML = `
-      <div class="col-12">
-        <div class="bg-white border rounded-4 p-5 text-center">
-          <i class="bi bi-box-seam fs-1 text-muted mb-2"></i>
-          <p class="mb-0 text-muted fs-5 fw-semibold">No hay productos</p>
+    if (bloqueJuegos) bloqueJuegos.style.display = 'block';
+    if (bloqueGaming) bloqueGaming.style.display = 'none';
+    if (contJuegos) {
+      contJuegos.innerHTML = `
+        <div class="col-12">
+          <div class="bg-white border rounded-4 p-5 text-center">
+            <i class="bi bi-box-seam fs-1 text-muted mb-2"></i>
+            <p class="mb-0 text-muted fs-5 fw-semibold">No hay productos</p>
+          </div>
         </div>
-      </div>
-    `;
+      `;
+    }
     return;
   }
 
-  // Controla qué bloques se muestran según el filtro activo
   if (state.zonaFiltro === 'videojuegos') {
-    bloqueJuegos.style.display = 'block';
-    bloqueGaming.style.display = 'none';
+    if (bloqueJuegos) bloqueJuegos.style.display = 'block';
+    if (bloqueGaming) bloqueGaming.style.display = 'none';
   } else if (state.zonaFiltro === 'gaming') {
-    bloqueJuegos.style.display = 'none';
-    bloqueGaming.style.display = 'block';
+    if (bloqueJuegos) bloqueJuegos.style.display = 'none';
+    if (bloqueGaming) bloqueGaming.style.display = 'block';
   } else if (state.categoriaSeleccionada !== 'todos') {
-    bloqueJuegos.style.display = juegos.length > 0 ? 'block' : 'none';
-    bloqueGaming.style.display = cosasGaming.length > 0 ? 'block' : 'none';
+    if (bloqueJuegos) bloqueJuegos.style.display = juegos.length > 0 ? 'block' : 'none';
+    if (bloqueGaming) bloqueGaming.style.display = cosasGaming.length > 0 ? 'block' : 'none';
   } else {
-    bloqueJuegos.style.display = 'block';
-    bloqueGaming.style.display = 'block';
+    if (bloqueJuegos) bloqueJuegos.style.display = 'block';
+    if (bloqueGaming) bloqueGaming.style.display = 'block';
   }
 
-  if (juegos.length === 0) {
-    contJuegos.innerHTML = `
-      <div class="col-12">
-        <div class="bg-white border rounded-3 p-4 text-center text-muted small">
-          No hay videojuegos con los filtros actuales.
+  if (contJuegos) {
+    if (juegos.length === 0) {
+      contJuegos.innerHTML = `
+        <div class="col-12">
+          <div class="bg-white border rounded-3 p-4 text-center text-muted small">
+            No hay videojuegos con los filtros actuales.
+          </div>
         </div>
-      </div>
-    `;
-  } else {
-    contJuegos.innerHTML = juegos
-      .map((prod) => `<div class="col">${crearHtmlTarjetaProducto(prod, false)}</div>`)
-      .join('');
-    enlazarEventosTarjetas(contJuegos);
+      `;
+    } else {
+      contJuegos.innerHTML = juegos
+        .map((prod) => `<div class="col">${crearHtmlTarjetaProducto(prod, false)}</div>`)
+        .join('');
+      enlazarEventosTarjetas(contJuegos);
+    }
   }
 
-  if (cosasGaming.length === 0) {
-    contGaming.innerHTML = `
-      <div class="col-12">
-        <div class="bg-white border rounded-3 p-4 text-center text-muted small">
-          No hay artículos de Cosas Gaming con los filtros actuales.
+  if (contGaming) {
+    if (cosasGaming.length === 0) {
+      contGaming.innerHTML = `
+        <div class="col-12">
+          <div class="bg-white border rounded-3 p-4 text-center text-muted small">
+            No hay artículos de Cosas Gaming con los filtros actuales.
+          </div>
         </div>
-      </div>
-    `;
-  } else {
-    contGaming.innerHTML = cosasGaming
-      .map((prod) => `<div class="col">${crearHtmlTarjetaProducto(prod, false)}</div>`)
-      .join('');
-    enlazarEventosTarjetas(contGaming);
+      `;
+    } else {
+      contGaming.innerHTML = cosasGaming
+        .map((prod) => `<div class="col">${crearHtmlTarjetaProducto(prod, false)}</div>`)
+        .join('');
+      enlazarEventosTarjetas(contGaming);
+    }
   }
 }
 
-// Carga los carritos con estado 'comprado' del cliente y sus líneas para formar el historial
+// Carga los pedidos comprados del cliente activo ordenados del más reciente al más antiguo
 async function cargarPedidosCliente(clienteId) {
   if (!clienteId) {
     state.pedidosCliente = [];
@@ -625,7 +898,6 @@ async function cargarPedidosCliente(clienteId) {
       });
     }
 
-    // Ordena del pedido más reciente al más antiguo
     pedidosFormateados.sort((a, b) => {
       const da = a.fecha_compra ? new Date(a.fecha_compra).getTime() : 0;
       const db = b.fecha_compra ? new Date(b.fecha_compra).getTime() : 0;
@@ -641,15 +913,10 @@ async function cargarPedidosCliente(clienteId) {
     state.pedidosCliente = [];
     state.productosCompradosIds = new Set();
     renderizarPedidosCliente();
-    if (err.status === 0 || err.status === 401) {
-      mostrarAlerta(err.message, 'error');
-    } else {
-      mostrarAlerta(`No se han podido cargar los pedidos (${err.status || 'red'}).`, 'error');
-    }
   }
 }
 
-// Genera el selector de 1 a 5 estrellas para puntuar un producto de un pedido
+// Genera el selector de 1 a 5 estrellas para valorar un producto comprado
 function renderHtmlEstrellasValoracion(productoId) {
   const actual = obtenerValoracionClienteProducto(state.clienteActualId, productoId);
   let html = `<div class="d-inline-flex align-items-center gap-1" data-val-prod="${productoId}">`;
@@ -673,18 +940,23 @@ function renderHtmlEstrellasValoracion(productoId) {
   return html;
 }
 
-// Pinta los pedidos del cliente en la sección Mis pedidos y enlaza botones de repetir y valorar
+// Renderiza el historial de pedidos del cliente en la pestaña Mis pedidos
 function renderizarPedidosCliente() {
   const cont = document.getElementById('contenedor-mis-pedidos');
   const badge = document.getElementById('badge-total-pedidos');
   const subtitulo = document.getElementById('subtitulo-pedidos');
+  if (!cont) return;
 
   const cliente = state.clientes.find((c) => Number(c.id) === Number(state.clienteActualId));
-  subtitulo.textContent = cliente
-    ? `Pedidos de ${cliente.nombre}`
-    : 'Pedidos del cliente seleccionado';
+  if (subtitulo) {
+    subtitulo.textContent = cliente
+      ? `Pedidos de ${cliente.nombre}`
+      : 'Pedidos del cliente seleccionado';
+  }
 
-  badge.textContent = `${state.pedidosCliente.length} pedido${state.pedidosCliente.length === 1 ? '' : 's'}`;
+  if (badge) {
+    badge.textContent = `${state.pedidosCliente.length} pedido${state.pedidosCliente.length === 1 ? '' : 's'}`;
+  }
 
   if (!state.clienteActualId) {
     cont.innerHTML = `<div class="cex-order-card text-muted small">Selecciona un cliente para ver sus pedidos.</div>`;
@@ -704,6 +976,14 @@ function renderizarPedidosCliente() {
   cont.innerHTML = state.pedidosCliente
     .map((pedido) => {
       const fechaTexto = formatearFechaHora(pedido.fecha_compra);
+      const envio = state.datosEnvioPorPedido[pedido.id];
+      const envioHtml = envio
+        ? `<div class="small text-muted bg-light rounded-3 px-3 py-2 mt-2 border">
+            <i class="bi bi-geo-alt-fill text-cex-red me-1"></i>
+            <strong>Envío:</strong> ${envio.direccion} · <strong>Tel:</strong> ${envio.telefono} · <strong>DNI:</strong> ${envio.dni}
+          </div>`
+        : '';
+
       const lineasHtml = pedido.lineas
         .map(
           (l) => `
@@ -739,6 +1019,7 @@ function renderizarPedidosCliente() {
           <ul class="list-group list-group-flush mb-0">
             ${lineasHtml}
           </ul>
+          ${envioHtml}
         </div>
       `;
     })
@@ -755,7 +1036,7 @@ function renderizarPedidosCliente() {
   });
 }
 
-// Vuelve a añadir los artículos de un pedido comprado al carrito abierto según el stock disponible
+// Repite un pedido en el carrito abierto comprobando el stock disponible
 async function repetirPedido(pedidoId) {
   const pedido = state.pedidosCliente.find((p) => Number(p.id) === Number(pedidoId));
   if (!pedido || !state.clienteActualId || !state.carritoActualId) return;
@@ -774,7 +1055,6 @@ async function repetirPedido(pedidoId) {
       const yaEnCarrito = itemEnCarrito ? Number(itemEnCarrito.cantidad || 0) : 0;
       const huecoDisponible = Math.max(0, stockDisp - yaEnCarrito);
 
-      // Limita la cantidad a añadir para no superar el stock real
       const cantidadAAnadir = Math.min(Number(linea.cantidad || 1), huecoDisponible);
 
       if (cantidadAAnadir > 0) {
@@ -823,7 +1103,7 @@ async function repetirPedido(pedidoId) {
   }
 }
 
-// Busca el carrito abierto del cliente en Supabase (o crea uno nuevo) y carga sus productos
+// Carga o crea el carrito abierto del cliente y recupera sus líneas
 async function cargarCarritoCliente(clienteId) {
   try {
     const carritos = await supabaseFetch(
@@ -866,11 +1146,10 @@ async function cargarCarritoCliente(clienteId) {
   } catch (err) {
     state.itemsCarrito = [];
     renderizarCarrito();
-    mostrarAlerta(`No se pudo cargar el carrito (${err.status || 'red'}).`, 'error');
   }
 }
 
-// Añade 1 unidad de un producto al carrito abierto si hay stock disponible
+// Añade una unidad del producto al carrito abierto comprobando stock
 async function agregarAlCarrito(productoId) {
   if (!state.clienteActualId || !state.carritoActualId) {
     mostrarAlerta('Selecciona un cliente válido antes de añadir productos.', 'warn', 3500);
@@ -911,7 +1190,7 @@ async function agregarAlCarrito(productoId) {
   }
 }
 
-// Suma o resta unidades de una línea del carrito, o la elimina si queda en 0
+// Modifica la cantidad de una línea del carrito o la elimina si llega a 0
 async function cambiarCantidad(lineaId, delta) {
   const item = state.itemsCarrito.find((i) => Number(i.id) === Number(lineaId));
   if (!item) return;
@@ -945,18 +1224,20 @@ async function cambiarCantidad(lineaId, delta) {
   }
 }
 
-// Dibuja los productos de la cesta, calcula el importe total y activa o bloquea el botón Comprar
+// Renderiza la cesta lateral, el descuento aplicado y el total
 function renderizarCarrito() {
   const lista = document.getElementById('lista-carrito');
   const totalEl = document.getElementById('total-carrito');
   const badgeEl = document.getElementById('contador-carrito');
   const btnComprar = document.getElementById('btn-comprar');
+  if (!lista || !totalEl || !badgeEl || !btnComprar) return;
 
   const totalUnidades = state.itemsCarrito.reduce((acc, item) => acc + Number(item.cantidad), 0);
-  const totalImporte = state.itemsCarrito.reduce(
+  const subtotalImporte = state.itemsCarrito.reduce(
     (acc, item) => acc + Number(item.cantidad) * Number(item.producto.precio || 0),
     0
   );
+  const totalImporte = subtotalImporte * (1 - state.descuentoPorcentaje / 100);
 
   badgeEl.textContent = totalUnidades;
   totalEl.textContent = formatearPrecio(totalImporte);
@@ -1000,12 +1281,13 @@ function renderizarCarrito() {
   });
 }
 
-// Actualiza el stock de los productos comprados y marca el carrito como 'comprado'
-async function finalizarCompra() {
+// Descuenta stock, guarda datos de envío y marca el carrito como 'comprado'
+async function finalizarCompra(datosEnvio = null) {
   if (!state.carritoActualId || state.itemsCarrito.length === 0) return;
 
+  const pedidoCompletadoId = state.carritoActualId;
+
   try {
-    // Resta las unidades compradas del stock de cada producto
     for (const item of state.itemsCarrito) {
       const nuevoStock = Math.max(0, Number(item.producto.stock) - Number(item.cantidad));
       await supabaseFetch(`/productos?id=eq.${item.producto_id}`, {
@@ -1014,9 +1296,8 @@ async function finalizarCompra() {
       });
     }
 
-    // Guarda estado 'comprado' y fecha_compra (con respaldo a solo estado si falta la columna)
     try {
-      await supabaseFetch(`/carritos?id=eq.${state.carritoActualId}`, {
+      await supabaseFetch(`/carritos?id=eq.${pedidoCompletadoId}`, {
         method: 'PATCH',
         body: JSON.stringify({
           estado: 'comprado',
@@ -1027,11 +1308,23 @@ async function finalizarCompra() {
       if (fechaErr.status === 0 || fechaErr.status === 401) {
         throw fechaErr;
       }
-      await supabaseFetch(`/carritos?id=eq.${state.carritoActualId}`, {
+      await supabaseFetch(`/carritos?id=eq.${pedidoCompletadoId}`, {
         method: 'PATCH',
         body: JSON.stringify({ estado: 'comprado' })
       });
     }
+
+    if (datosEnvio && pedidoCompletadoId) {
+      state.datosEnvioPorPedido[pedidoCompletadoId] = datosEnvio;
+      localStorage.setItem('mitienda_envios', JSON.stringify(state.datosEnvioPorPedido));
+    }
+
+    state.descuentoPorcentaje = 0;
+    state.cuponAplicado = '';
+    const infoCupon = document.getElementById('info-cupon');
+    const inputCupon = document.getElementById('input-cupon');
+    if (infoCupon) infoCupon.style.display = 'none';
+    if (inputCupon) inputCupon.value = '';
 
     mostrarAlerta(
       'Compra realizada correctamente. Ya aparece en Mis pedidos y el stock está actualizado.',

@@ -3,172 +3,155 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MiTienda</title>
-
-  <!-- Bootstrap 5 y Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-  <!-- Fuente tipográfica -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Estilos personalizados -->
+  <title>MiTienda · Gaming, Videojuegos y Accesorios</title>
+  <!-- Tipografía y hojas de estilo de Bootstrap e iconos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="estilos.css" />
 </head>
 <body>
-
-  <!-- Franja superior -->
-  <div class="top-promo-bar">
-    <div class="container-fluid px-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <span>MiTienda · Catálogo, pedidos y valoraciones</span>
-      <span class="d-none d-md-inline">2.º DAW · DWEC</span>
+  <!-- Franja promocional superior -->
+  <div class="top-promo-bar text-center">
+    <div class="container">
+      <span>Envío rápido en todos tus pedidos gaming · Cupones activos: <strong>GAMER10</strong> y <strong>BIENVENIDO5</strong></span>
     </div>
   </div>
 
   <!-- Cabecera principal -->
   <header class="cex-header sticky-top">
-    <div class="container-fluid px-4 pt-3 pb-2">
+    <div class="container py-3">
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-        <!-- Logo para volver a Inicio -->
-        <a href="#" class="cex-logo text-decoration-none d-flex align-items-center gap-2" id="btn-logo-inicio">
-          <div class="cex-logo-badge"><span>MiT</span></div>
-          <div class="d-flex flex-column lh-1">
-            <span class="fw-extrabold fs-5 text-white">MiTienda</span>
-            <span class="small text-white-50 fw-semibold" style="font-size: 0.7rem;">TIENDA ONLINE</span>
+        <!-- Logo y nombre de la tienda -->
+        <a href="#" id="btn-logo-inicio" class="d-flex align-items-center gap-2 text-decoration-none">
+          <div class="cex-logo-badge">MT</div>
+          <div class="text-white">
+            <span class="fw-extrabold fs-4 lh-1 d-block">MiTienda</span>
+            <span class="small opacity-75">Gaming &amp; Hardware</span>
           </div>
         </a>
 
-        <!-- Buscador -->
-        <div class="cex-search-wrapper flex-grow-1 mx-lg-4">
+        <!-- Barra de búsqueda -->
+        <div class="cex-search-wrapper flex-grow-1">
           <div class="input-group cex-search-group">
-            <input 
-              type="text" 
-              id="input-buscador" 
-              class="form-control cex-search-input" 
-              placeholder="Buscar producto por nombre o descripción..." 
-              aria-label="Buscar productos"
+            <input
+              type="text"
+              id="input-buscador"
+              class="form-control cex-search-input"
+              placeholder="Buscar producto por nombre o descripción..."
+              aria-label="Buscar producto"
             />
-            <button class="btn cex-search-btn" type="button" id="btn-limpiar-busqueda" title="Limpiar búsqueda">
+            <button type="button" id="btn-limpiar-busqueda" class="btn cex-search-btn" title="Buscar o limpiar">
               <i class="bi bi-search"></i>
             </button>
           </div>
         </div>
 
-        <!-- Cliente activo, acceso a pedidos, cesta y filtro de stock -->
+        <!-- Controles de usuario, pedidos, cesta y filtro de stock -->
         <div class="d-flex align-items-center gap-3">
-          <div class="d-flex flex-column align-items-center text-white">
-            <div class="d-flex align-items-center gap-1 small fw-semibold mb-1">
-              <i class="bi bi-person fs-6"></i>
-              <span>Cliente</span>
-            </div>
+          <!-- Selector de cliente -->
+          <div class="d-flex flex-column align-items-center">
+            <span class="text-white fw-bold small mb-1">
+              <i class="bi bi-person me-1"></i>Cliente
+            </span>
             <select id="select-cliente" class="form-select form-select-sm cex-client-select" aria-label="Seleccionar cliente">
               <option value="">Cargando...</option>
             </select>
           </div>
 
-          <a href="#seccion-mis-pedidos" class="cex-header-action text-decoration-none text-white d-flex flex-column align-items-center">
-            <i class="bi bi-receipt fs-4"></i>
-            <span class="small fw-semibold">Mis pedidos</span>
+          <!-- Acceso rápido a Mis pedidos -->
+          <a href="#seccion-mis-pedidos" id="btn-header-pedidos" class="cex-header-link d-flex flex-column align-items-center small fw-bold">
+            <i class="bi bi-receipt-cutoff fs-5"></i>
+            <span>Mis pedidos</span>
           </a>
 
-          <a href="#panel-carrito" class="cex-header-action text-decoration-none text-white d-flex flex-column align-items-center position-relative">
+          <!-- Resumen de cesta en cabecera -->
+          <div class="d-flex flex-column align-items-center text-white small fw-bold">
             <div class="position-relative">
               <i class="bi bi-basket2 fs-4"></i>
               <span id="contador-carrito" class="cex-cart-pill">0</span>
             </div>
-            <span class="small fw-semibold">Mi cesta</span>
-          </a>
+            <span>Mi cesta</span>
+          </div>
 
-          <button type="button" id="btn-solo-stock" class="btn cex-sell-btn d-none d-xl-inline-flex align-items-center gap-1">
-            <i class="bi bi-check2-circle text-success"></i> Con stock
+          <!-- Botón filtro solo con stock -->
+          <button type="button" id="btn-solo-stock" class="cex-sell-btn d-flex align-items-center gap-1">
+            <i class="bi bi-check-circle text-success"></i>
+            <span>Con stock</span>
           </button>
         </div>
       </div>
 
-      <!-- Menú de categorías (sin el texto entre paréntesis en Inicio ni Videojuegos) -->
-      <nav class="cex-cat-nav mt-2 pt-1">
-        <div id="contenedor-categorias" class="d-flex flex-wrap justify-content-center gap-2 gap-md-4">
-          <button type="button" class="cex-cat-link active" data-cat="todos">Inicio</button>
-        </div>
-      </nav>
+      <!-- Barra de navegación por categorías y pestaña Mis pedidos -->
+      <nav id="contenedor-categorias" class="d-flex flex-wrap justify-content-center gap-2 pt-3 mt-2 border-top border-white border-opacity-25"></nav>
     </div>
   </header>
 
-  <main class="container-fluid px-4 py-4">
-    <!-- Zona de avisos y errores controlados -->
+  <!-- Contenido principal -->
+  <main class="container my-4">
+    <!-- Contenedor de avisos y errores controlados -->
     <div id="zona-alertas" class="mb-3"></div>
 
-    <!-- Banner principal a ancho completo (sin el panel rojo lateral) -->
-    <section class="mb-4" aria-label="Información de la tienda">
-      <div id="carouselPromo" class="carousel slide cex-banner-frame" data-bs-ride="carousel">
-        <div class="carousel-inner rounded-4">
-          <div class="carousel-item active">
-            <div class="cex-hero-banner banner-purple d-flex align-items-center justify-content-between px-4 px-md-5">
-              <div class="z-2 py-4">
-                <span class="badge bg-white text-dark fw-bold mb-2 px-3 py-1 rounded-pill">CATÁLOGO</span>
-                <h2 class="fw-extrabold text-white display-6 mb-2">Videojuegos y<br>Cosas Gaming</h2>
-                <p class="text-white-50 mb-3 d-none d-sm-block">Añade productos a tu cesta, repite compras y valora lo que ya has comprado.</p>
-                <div class="d-flex flex-wrap gap-2">
-                  <button type="button" class="btn btn-light fw-bold rounded-pill px-3" id="btn-filtro-solo-juegos">
-                    Videojuegos
-                  </button>
-                  <button type="button" class="btn btn-warning fw-bold rounded-pill px-3" id="btn-filtro-solo-gaming">
-                    Cosas Gaming
-                  </button>
-                </div>
-              </div>
-              <div class="banner-visual d-none d-md-flex align-items-center justify-content-center z-2">
-                <i class="bi bi-controller banner-big-icon"></i>
+    <!-- Carrusel promocional -->
+    <div id="heroCarousel" class="carousel slide cex-banner-frame mb-4" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="cex-hero-banner banner-purple d-flex align-items-center p-4 p-md-5 text-white">
+            <div class="col-md-8">
+              <span class="badge bg-warning text-dark fw-bold mb-2">NOVEDADES GAMING</span>
+              <h2 class="fw-extrabold mb-2">Equipa tu setup al mejor precio</h2>
+              <p class="mb-3 opacity-90">Periféricos, videojuegos y ediciones coleccionista con envío inmediato.</p>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" id="btn-filtro-solo-juegos" class="btn btn-light rounded-pill fw-bold btn-sm px-3">
+                  Ver Videojuegos
+                </button>
+                <button type="button" id="btn-filtro-solo-gaming" class="btn btn-outline-light rounded-pill fw-bold btn-sm px-3">
+                  Ver Cosas Gaming
+                </button>
               </div>
             </div>
-          </div>
-
-          <div class="carousel-item">
-            <div class="cex-hero-banner banner-blue d-flex align-items-center justify-content-between px-4 px-md-5">
-              <div class="z-2 py-4">
-                <span class="badge bg-warning text-dark fw-bold mb-2 px-3 py-1 rounded-pill">PEDIDOS Y NOTAS</span>
-                <h2 class="fw-extrabold text-white display-6 mb-2">Mis pedidos y<br>valoraciones</h2>
-                <p class="text-white-50 mb-3 d-none d-sm-block">Revisa fecha y hora de tus compras, repite pedidos y puntúa de 1 a 5 estrellas.</p>
-                <a href="#seccion-mis-pedidos" class="btn btn-light fw-bold rounded-pill px-4">
-                  Ir a Mis pedidos
-                </a>
-              </div>
-              <div class="banner-visual d-none d-md-flex align-items-center justify-content-center z-2">
-                <i class="bi bi-star-fill banner-big-icon"></i>
-              </div>
+            <div class="col-md-4 d-none d-md-flex justify-content-end">
+              <i class="bi bi-controller banner-big-icon"></i>
             </div>
           </div>
         </div>
-
-        <button class="carousel-control-prev cex-carousel-arrow prev" type="button" data-bs-target="#carouselPromo" data-bs-slide="prev">
-          <i class="bi bi-chevron-left text-dark fw-bold"></i>
-          <span class="visually-hidden">Anterior</span>
-        </button>
-        <button class="carousel-control-next cex-carousel-arrow next" type="button" data-bs-target="#carouselPromo" data-bs-slide="next">
-          <i class="bi bi-chevron-right text-dark fw-bold"></i>
-          <span class="visually-hidden">Siguiente</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Layout principal: catálogo y pedidos a la izquierda, cesta a la derecha -->
-    <div class="row g-4">
-      <div class="col-12 col-lg-8 col-xl-9">
-
-        <!-- Recomendado para ti (se oculta cuando se filtra por juegos o categoría) -->
-        <section class="mb-5" id="seccion-recomendados">
-          <div class="d-flex align-items-center justify-content-between mb-3">
-            <div>
-              <h2 class="section-title mb-0">Recomendado para ti</h2>
-              <span class="text-muted small">Productos disponibles en la tienda</span>
+        <div class="carousel-item">
+          <div class="cex-hero-banner banner-blue d-flex align-items-center p-4 p-md-5 text-white">
+            <div class="col-md-8">
+              <span class="badge bg-info text-dark fw-bold mb-2">DESCUENTO EXCLUSIVO</span>
+              <h2 class="fw-extrabold mb-2">Usa el código GAMER10 en tu cesta</h2>
+              <p class="mb-0 opacity-90">Ahorra un 10 % directo al tramitar tu pedido y valora tus compras.</p>
             </div>
+            <div class="col-md-4 d-none d-md-flex justify-content-end">
+              <i class="bi bi-headset banner-big-icon"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev cex-carousel-arrow prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <i class="bi bi-chevron-left text-dark fw-bold"></i>
+        <span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next cex-carousel-arrow next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <i class="bi bi-chevron-right text-dark fw-bold"></i>
+        <span class="visually-hidden">Siguiente</span>
+      </button>
+    </div>
+
+    <!-- Rejilla principal: catálogo/pedidos a la izquierda y carrito lateral a la derecha -->
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-8 col-xl-9">
+        <!-- Fila horizontal de recomendados -->
+        <section id="seccion-recomendados" class="mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="section-title mb-0">Recomendado para ti</h4>
             <div class="d-flex gap-2">
-              <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle cex-scroll-btn" id="rec-prev" aria-label="Anterior">
+              <button type="button" id="rec-prev" class="btn btn-sm border rounded-circle cex-scroll-btn" title="Anterior">
                 <i class="bi bi-chevron-left"></i>
               </button>
-              <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle cex-scroll-btn" id="rec-next" aria-label="Siguiente">
+              <button type="button" id="rec-next" class="btn btn-sm border rounded-circle cex-scroll-btn" title="Siguiente">
                 <i class="bi bi-chevron-right"></i>
               </button>
             </div>
@@ -176,87 +159,155 @@
           <div id="contenedor-recomendados" class="cex-rec-row"></div>
         </section>
 
-        <!-- Bloque de videojuegos -->
-        <section class="mb-5 cex-zone-block" id="bloque-videojuegos">
-          <div class="cex-zone-header zone-juegos d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 p-3 rounded-3">
-            <div class="d-flex align-items-center gap-2">
-              <i class="bi bi-joystick fs-4 text-danger"></i>
-              <div>
-                <h2 class="section-title mb-0">Videojuegos</h2>
-                <span class="text-muted small">Juegos del catálogo</span>
-              </div>
+        <!-- Bloque de Videojuegos -->
+        <section id="bloque-videojuegos" class="mb-5">
+          <div class="cex-zone-header zone-juegos rounded-4 p-3 mb-3 d-flex justify-content-between align-items-center">
+            <div>
+              <h4 class="section-title mb-0"><i class="bi bi-joystick text-cex-red me-2"></i>Videojuegos</h4>
+              <p class="text-muted small mb-0">Títulos destacados para PC y consola</p>
             </div>
-            <span class="badge rounded-pill bg-danger px-3 py-2" id="badge-total-juegos">0 juegos</span>
+            <span id="badge-total-juegos" class="badge bg-danger rounded-pill px-3 py-2">0 juegos</span>
           </div>
-          <div id="contenedor-videojuegos" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-3"></div>
+          <div id="contenedor-videojuegos" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3"></div>
         </section>
 
-        <!-- Bloque de cosas gaming (se oculta si estás viendo solo videojuegos) -->
-        <section class="mb-5 cex-zone-block" id="bloque-gaming">
-          <div class="cex-zone-header zone-gaming d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 p-3 rounded-3">
-            <div class="d-flex align-items-center gap-2">
-              <i class="bi bi-headset fs-4 text-primary"></i>
-              <div>
-                <h2 class="section-title mb-0">Cosas Gaming</h2>
-                <span class="text-muted small">Periféricos, almacenamiento, audio, mandos y merchandising</span>
-              </div>
+        <!-- Bloque de Cosas Gaming -->
+        <section id="bloque-gaming" class="mb-5">
+          <div class="cex-zone-header zone-gaming rounded-4 p-3 mb-3 d-flex justify-content-between align-items-center">
+            <div>
+              <h4 class="section-title mb-0"><i class="bi bi-pc-display text-primary me-2"></i>Cosas Gaming</h4>
+              <p class="text-muted small mb-0">Periféricos, mandos, audio y merchandising</p>
             </div>
-            <span class="badge rounded-pill bg-primary px-3 py-2" id="badge-total-gaming">0 artículos</span>
+            <span id="badge-total-gaming" class="badge bg-primary rounded-pill px-3 py-2">0 artículos</span>
           </div>
-          <div id="contenedor-gaming" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-3"></div>
+          <div id="contenedor-gaming" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3"></div>
         </section>
 
-        <!-- Historial de pedidos y valoraciones -->
-        <section class="mb-4 cex-zone-block" id="seccion-mis-pedidos">
-          <div class="cex-zone-header zone-pedidos d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 p-3 rounded-3">
-            <div class="d-flex align-items-center gap-2">
-              <i class="bi bi-receipt-cutoff fs-4 text-warning"></i>
-              <div>
-                <h2 class="section-title mb-0">Mis pedidos</h2>
-                <span class="text-muted small" id="subtitulo-pedidos">Pedidos del cliente seleccionado</span>
-              </div>
+        <!-- Pestaña Mis pedidos (oculta por defecto, se muestra al pulsar su pestaña) -->
+        <section id="seccion-mis-pedidos" class="mb-5" style="display: none;">
+          <div class="cex-zone-header zone-pedidos rounded-4 p-3 mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+              <h4 class="section-title mb-0">
+                <i class="bi bi-receipt-cutoff text-cex-red me-2"></i>Mis pedidos
+              </h4>
+              <p id="subtitulo-pedidos" class="text-muted small mb-0">Pedidos del cliente seleccionado</p>
             </div>
-            <span class="badge rounded-pill bg-dark px-3 py-2" id="badge-total-pedidos">0 pedidos</span>
+            <div class="d-flex align-items-center gap-2">
+              <span id="badge-total-pedidos" class="badge bg-dark rounded-pill px-3 py-2">0 pedidos</span>
+              <button type="button" id="btn-volver-tienda" class="btn btn-sm btn-outline-secondary rounded-pill fw-semibold">
+                <i class="bi bi-arrow-left me-1"></i> Volver a la tienda
+              </button>
+            </div>
           </div>
 
-          <div id="contenedor-mis-pedidos" class="d-flex flex-column gap-3">
-            <p class="text-muted small">Selecciona un cliente para ver sus pedidos.</p>
-          </div>
+          <div id="contenedor-mis-pedidos" class="d-flex flex-column gap-3"></div>
         </section>
-
       </div>
 
-      <!-- Carrito de compra lateral -->
-      <div class="col-12 col-lg-4 col-xl-3" id="panel-carrito">
-        <div class="card cex-cart-card sticky-top" style="top: 125px;">
-          <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between">
-            <h5 class="mb-0 fw-bold fs-6 d-flex align-items-center gap-2">
-              <i class="bi bi-basket2-fill text-cex-red"></i>
-              <span>Mi cesta</span>
-            </h5>
-            <span id="badge-cliente-cesta" class="badge bg-light text-dark border small">Cliente</span>
+      <!-- Columna derecha: Cesta del cliente -->
+      <aside class="col-lg-4 col-xl-3">
+        <div class="card cex-cart-card sticky-top" style="top: 135px;">
+          <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3">
+            <span class="fw-bold"><i class="bi bi-bag-check me-1"></i> Tu cesta</span>
+            <span id="badge-cliente-cesta" class="badge bg-danger rounded-pill">Cargando...</span>
           </div>
-
           <div class="card-body">
-            <div id="lista-carrito" class="d-flex flex-column gap-2">
+            <!-- Líneas de productos en el carrito -->
+            <div id="lista-carrito" class="d-flex flex-column gap-2 mb-3">
               <p class="text-muted text-center my-4 small">Tu carrito está vacío</p>
             </div>
-          </div>
 
-          <div class="card-footer bg-white border-top pt-3 pb-3">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <span class="fw-bold text-dark">Total</span>
-              <span id="total-carrito" class="fs-4 fw-extrabold text-cex-red">0,00 €</span>
+            <!-- Cupón de descuento -->
+            <div class="input-group input-group-sm mb-2">
+              <input type="text" id="input-cupon" class="form-control" placeholder="Cupón (ej. GAMER10)" />
+              <button type="button" id="btn-aplicar-cupon" class="btn btn-outline-dark fw-bold">Aplicar</button>
             </div>
-            <button id="btn-comprar" type="button" class="btn btn-cex-comprar w-100 fw-bold py-2 rounded-pill" disabled>
-              Comprar
-            </button>
+            <div id="info-cupon" class="small text-success fw-semibold mb-2" style="display: none;"></div>
+
+            <!-- Total y botón de compra -->
+            <div class="border-top pt-3 mt-2">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="fw-bold text-muted">Total</span>
+                <span id="total-carrito" class="fs-4 fw-extrabold text-dark">0,00 €</span>
+              </div>
+              <button type="button" id="btn-comprar" class="btn btn-cex-comprar w-100 py-2 rounded-pill fw-bold" disabled>
+                <i class="bi bi-credit-card me-1"></i> Comprar
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      </aside>
     </div>
   </main>
 
+  <!-- Modal de datos de envío y facturación al confirmar la compra -->
+  <div class="modal fade" id="modalCheckout" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header bg-dark text-white rounded-top-4">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-truck me-2 text-warning"></i>Datos de envío y facturación
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <form id="form-checkout">
+          <div class="modal-body p-4">
+            <p class="small text-muted mb-3">
+              Completa tus datos para tramitar el pedido y generar el comprobante.
+            </p>
+            <div class="mb-3">
+              <label for="checkout-direccion" class="form-label fw-bold small">Dirección completa</label>
+              <input
+                type="text"
+                id="checkout-direccion"
+                class="form-control"
+                placeholder="Calle Mayor 12, 2ºB, Madrid"
+                required
+              />
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="checkout-telefono" class="form-label fw-bold small">Teléfono móvil</label>
+                <input
+                  type="tel"
+                  id="checkout-telefono"
+                  class="form-control"
+                  placeholder="612345678"
+                  pattern="[6789][0-9]{8}"
+                  title="Introduce un teléfono español de 9 dígitos"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="checkout-dni" class="form-label fw-bold small">DNI / NIE</label>
+                <input
+                  type="text"
+                  id="checkout-dni"
+                  class="form-control text-uppercase"
+                  placeholder="12345678Z"
+                  pattern="([0-9]{8}[A-Za-z]|[XYZxyz][0-9]{7}[A-Za-z])"
+                  title="Introduce un DNI o NIE válido (ej. 12345678Z)"
+                  required
+                />
+              </div>
+            </div>
+            <div class="alert alert-light border mt-3 mb-0 py-2 px-3 d-flex justify-content-between align-items-center">
+              <span class="small fw-semibold">Total a pagar:</span>
+              <span id="modal-total-pagar" class="fw-extrabold text-cex-red">0,00 €</span>
+            </div>
+          </div>
+          <div class="modal-footer border-0 pt-0 px-4 pb-4">
+            <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-cex-comprar rounded-pill fw-bold px-4">
+              <i class="bi bi-check2-circle me-1"></i> Confirmar pedido
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts de Bootstrap y lógica de la tienda -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="app.js"></script>
 </body>

@@ -9,6 +9,7 @@
   --text-muted: #6b7280;
 }
 
+/* Estilos generales de la página */
 body {
   background-color: var(--bg-page);
   color: var(--text-main);
@@ -24,7 +25,7 @@ body {
   color: var(--cex-red) !important;
 }
 
-/* Barra superior */
+/* Franja promocional superior */
 .top-promo-bar {
   background: linear-gradient(90deg, #111827 0%, #1f2937 50%, #064e3b 100%);
   color: #ffffff;
@@ -84,7 +85,7 @@ body {
   border-radius: 50%;
 }
 
-/* Selector de cliente y pill de carrito */
+/* Selector de cliente y enlace superior de Mis pedidos sin bordes azules */
 .cex-client-select {
   background-color: rgba(255, 255, 255, 0.95);
   border: none;
@@ -95,6 +96,28 @@ body {
   padding: 0.2rem 1.75rem 0.2rem 0.75rem;
   max-width: 155px;
   cursor: pointer;
+}
+
+.cex-header-action,
+.cex-header-link {
+  color: #ffffff !important;
+  text-decoration: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  background: transparent;
+  transition: opacity 0.15s ease;
+}
+
+.cex-header-action:hover,
+.cex-header-action:focus,
+.cex-header-link:hover,
+.cex-header-link:focus {
+  color: #ffffff !important;
+  text-decoration: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  opacity: 0.88;
 }
 
 .cex-cart-pill {
@@ -131,7 +154,7 @@ body {
   color: #ffffff;
 }
 
-/* Menú de categorías */
+/* Pestañas de navegación (categorías + Mis pedidos) */
 .cex-cat-link {
   background: transparent;
   border: none;
@@ -140,11 +163,19 @@ body {
   font-size: 0.86rem;
   padding: 0.35rem 0.65rem;
   border-bottom: 3px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  outline: none !important;
+  box-shadow: none !important;
   transition: all 0.15s ease;
 }
 
-.cex-cat-link:hover {
+.cex-cat-link:hover,
+.cex-cat-link:focus {
   color: #ffffff;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .cex-cat-link.active {
@@ -152,7 +183,7 @@ body {
   border-bottom-color: #ffffff;
 }
 
-/* Banner con borde normal */
+/* Carrusel promocional */
 .cex-banner-frame {
   border-radius: 18px;
   border: 1px solid #d1d5db;
@@ -304,7 +335,7 @@ body {
   border-radius: 6px;
 }
 
-/* Valoraciones */
+/* Valoraciones de estrellas */
 .cex-rating-line {
   font-size: 0.78rem;
   font-weight: 700;
@@ -347,7 +378,7 @@ body {
   color: #6b7280;
 }
 
-/* Pedidos y valoración con estrellas */
+/* Tarjetas de historial de pedidos y botones de estrellas */
 .cex-order-card {
   background-color: #ffffff;
   border: 1px solid #e5e7eb;
